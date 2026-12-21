@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.0.1 通知优化 · 清理工具</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaf0f6;color:#172b44;font:15px/1.55 system-ui,sans-serif}main{max-width:1370px;margin:auto;padding:24px}a{color:#2055ae}h1{margin:16px 0 4px;font-size:clamp(26px,5vw,38px)}h2{font-size:20px;margin-top:0}p{margin:0 0 16px}.panel{background:white;border:1px solid #d5e2f3;border-radius:16px;padding:20px;margin:20px 0}.examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),360px));gap:18px}.sample{background:#f1f5fb;border-radius:12px;padding:14px}.sample h3{margin:0 0 12px;font-size:16px}.sample h4{margin:9px 0 5px;font-size:13px}.notice-demo{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:7px;align-items:center;background:#fff;border:1px solid #aabbd2;border-radius:10px;padding:8px;font-size:12px}.demo-brand{display:flex;align-items:center;gap:8px}.sample-logo,.sample-art{display:grid;place-items:center;background:#e7edf5;color:#334963;border-radius:5px}.sample-logo{width:28px;height:28px;font-size:9px}.sample-art{width:48px;aspect-ratio:1}.demo-copy strong{display:block;line-height:1.2}.demo-copy p{margin:6px 0 0;line-height:1.3}.cta{display:block;background:#2359b1;color:#fff;border-radius:6px;text-align:center;padding:5px 9px;font-weight:700}.expanded{grid-template-columns:auto minmax(0,1fr)}.expanded .demo-brand,.expanded .cta,.floating .cta{grid-column:1/-1}.expanded .sample-art{width:66px}.floating{grid-template-columns:auto auto minmax(0,1fr)}.number{color:#E63A46;font-size:21px;font-weight:850}.style-2 :is(.collapsed,.floating) .demo-copy{text-align:center}.style-2 :is(.collapsed,.floating) .number{display:block}.table{overflow:auto}table{border-collapse:collapse;width:100%;min-width:1450px}th,td{padding:8px;border:1px solid #d8e3f2;text-align:left;vertical-align:top;white-space:pre-line}th{background:#e7f0fd}tr:nth-child(even){background:#f7faff}td:nth-child(9),td:nth-child(10){min-width:175px}.muted{color:#49617d}.panel:focus{outline:2px solid #245cb8}@media(max-width:600px){main{padding:12px}.panel{padding:12px}}
+
+.examples{justify-content:center}
+.demo-copy{text-align:center}
+.style-2 .expanded .demo-copy strong{display:flex;align-items:baseline;justify-content:center;gap:6px}.style-2 .expanded .number{flex-shrink:0}
+.notice-demo .cta{position:relative;overflow:hidden;background:#0d6bf8}
+.notice-demo .cta::after{content:'';position:absolute;inset:-35% auto -35% 0;width:26%;pointer-events:none;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:translateX(-150%) skewX(-23deg);animation:notification-beam 2.8s ease-in-out infinite}
+@keyframes notification-beam{0%,20%{transform:translateX(-150%) skewX(-23deg)}55%,100%{transform:translateX(520%) skewX(-23deg)}}
+@media(prefers-reduced-motion:reduce){.notice-demo .cta::after{animation:none}}
+
+.table-heading{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.table-heading span{color:#405c80}
+.notice-tools{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.notice-tools label{display:grid;gap:4px;font-size:13px;font-weight:650}.notice-tools label:has(#query){flex:1 1 190px}.notice-tools :is(select,input,button),.notice-grid button{font:inherit;color:inherit;border:1px solid #bdcee6;border-radius:8px;background:white;padding:7px 9px}.notice-tools select{max-width:170px}.notice-tools-actions{display:flex;gap:6px;flex-wrap:wrap}.notice-tools button,.notice-grid button{cursor:pointer}.notice-tools button.download{background:#2055ad;border-color:#2055ad;color:#fff}
+#table-status{margin:8px 0 12px;font-size:13px}.notice-grid{border:1px solid #d8e3f2;border-radius:12px;max-height:650px}.notice-grid table{min-width:760px;table-layout:fixed}.notice-grid th{position:sticky;top:0;z-index:1;background:#e8f1ff}.notice-grid :is(th,td){border:0;border-bottom:1px solid #e1e9f4;padding:10px 12px;overflow-wrap:anywhere}.notice-grid .identity{width:22%}.notice-grid .trigger{width:24%}.notice-grid .title{width:19%}.notice-grid .description{width:23%}.notice-grid .presentation{width:12%}
+.notice-grid table{min-width:895px}.notice-grid :is(th,td){padding:13px 14px}.notice-grid tbody tr:hover{background:#edf5ff}.notice-grid td small{display:block;color:#49617d;margin-top:4px}.notice-level,.notice-style{display:inline-block;background:#e3edff;color:#214b8c;padding:1px 7px;border-radius:5px;font-size:12px;font-weight:700}.notice-version{color:#536a88;font-size:11px;margin-left:6px}.notice-grid .notice-name{display:block;font:600 12px/1.55 ui-monospace,monospace;color:#214b8c;margin-top:5px}.notice-grid dl{margin:0}.notice-grid dl div{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:4px;margin-bottom:3px}.notice-grid dt,.notice-timing{color:#49617d;font-size:12px}.notice-grid dd{margin:0}.notice-grid .notice-title{font-weight:650}
+.delay-summary{max-width:100%;margin:0 0 16px}.delay-summary table{width:100%;min-width:0;font-size:13px}.delay-summary caption{text-align:left;font-weight:700;padding-bottom:5px}.delay-summary :is(th,td){padding:4px 9px}.delay-summary :is(th,td):nth-child(-n+2){width:100px;white-space:nowrap}.delay-summary tbody th{background:transparent}
+.notice-spec{max-width:738px;margin:0 auto 16px;padding:12px 14px;background:#f3f7fc;border-radius:10px}.notice-spec p{margin:4px 0}.notice-spec ul{display:flex;flex-wrap:wrap;gap:5px 20px;padding-left:18px;margin:6px 0 0;font-size:13px}.copy-number,.number{color:#E63A46}.notice-demo .demo-copy strong,.notice-demo .demo-copy p{font-size:14px}.notice-demo.floating .demo-copy strong{font-size:16px;font-weight:750}.notice-demo .number{font-size:21px;font-weight:850}
+.notice-demo .cta{background:var(--notice-button,#0d6bf8)}.sample-red{--notice-button:#c52233}
+.notice-identity{display:flex;align-items:baseline;gap:3px 8px;flex-wrap:wrap}.notice-priority{font-size:11px;font-weight:700;color:#214b8c;background:#edf3fc;border-radius:5px;padding:1px 6px;white-space:nowrap}
+#iteration-scope .iteration-scope-list{margin:0 0 8px;padding-left:21px}#iteration-scope li+li{margin-top:5px}#iteration-scope p{margin:0;font-size:13px}
+.notice-grid .number-rule{margin-top:6px;font-weight:400;line-height:1.5}
+.preview-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px}.preview-heading h2{margin:0}.figma-link{font-size:13px;font-weight:650}
+.delay-comparison{margin:0 0 16px}.delay-comparison table{min-width:510px;font-size:13px}.delay-comparison caption{text-align:left;font-weight:700;padding-bottom:5px}.delay-comparison :is(th,td){padding:5px 9px}.delay-comparison tbody th{background:transparent;font-weight:500}.delay-comparison tbody+tbody{border-top:2px solid #afc4e3}.delay-comparison td strong{color:#2055ad}
+</style></head><body><main>
+<a href="./index.html#directory">‹ 返回需求模板目录</a>
+<h1>2.0.1 通知优化</h1><p class="muted">清理工具 · Android · 2026.12.03</p>
+<section class="panel" id="iteration-scope" aria-labelledby="iteration-scope-title">
+<h2 id="iteration-scope-title">本次迭代内容</h2>
+<ul class="iteration-scope-list">
+<li><strong>全部 50 条通知均需更换插图。</strong>现有 46 条替换线上插图，新增 4 条也需配新插图。每条通知的未展开、展开和悬浮状态均使用新版插图。</li>
+<li><strong>现有 46 条通知</strong>按「替换文案插图」归类。以本页文案表为准。对照线上清单，缓存提醒标题调整为数字在前。</li>
+<li><strong>新增 3 条应用更新通知</strong>统一为 P0、样式 2，延迟 0.5s，按 1 → 2 → 3 顺序轮换，点击后跳转 App 管理。</li>
+<li><strong>数值类型通知每日首条使用红色按钮。</strong>按用户和通知类型分别判断，每种数值类型当天首次展示时使用红色按钮。该条通知的未展开、展开和悬浮状态统一使用红色按钮。</li>
+</ul>
+<p class="muted">下方图示中的「插图」为设计占位。<a href="#copy-table">查看通知明细</a></p>
+</section>
+<section id="preview" class="panel" aria-labelledby="preview-title"><div class="preview-heading"><h2 id="preview-title">通知样式图示</h2><a class="figma-link" href="https://www.figma.com/design/y8bzFJtFMA9v7tdUViB6tp/M360B?node-id=66-4290&amp;t=JF4C9tSADs4GAR22-1" target="_blank" rel="noopener noreferrer">公共通知样式 · Figma ↗</a></div>
+<div class="notice-spec"><strong>数字标红与字号</strong><p>两种样式中，标题或正文里的实际数字、百分比和数字占位符均标红（<span class="copy-number">#E63A46</span>）。例如 <span class="copy-number">999+</span>、<span class="copy-number">80%</span>、<span class="copy-number">x</span> MB。单位和其余文字使用正文颜色。</p><ul><li>未展开标题 14sp</li><li>展开标题、正文各 14sp</li><li>悬浮标题 16sp，全标题加粗</li><li>样式 2 的重点数字 21sp，加粗</li></ul></div>
+<div class="examples"><section class="sample style-1"><h3>样式1（基础）</h3><h4>推送 · 未展开</h4><div class="notice-demo collapsed"><div class="demo-brand"><span class="sample-logo">Logo</span></div><span class="sample-art">插图</span><div class="demo-copy"><strong>Manage Recently Active Apps</strong></div><span class="cta">Clean</span></div><h4>推送 · 展开</h4><div class="notice-demo expanded"><div class="demo-brand"><span class="sample-logo">Logo</span><b>App name</b></div><span class="sample-art">插图</span><div class="demo-copy"><strong>Manage Recently Active Apps</strong><p>Quickly view and manage your recently used apps! 🛠️</p></div><span class="cta">Clean</span></div><h4>推送 · 悬浮</h4><div class="notice-demo floating"><div class="demo-brand"><span class="sample-logo">Logo</span></div><span class="sample-art">插图</span><div class="demo-copy"><strong>Manage Recently Active Apps</strong></div><span class="cta">Clean</span></div></section><section class="sample style-2"><h3>样式2（数字重点突出型）</h3><h4>推送 · 未展开</h4><div class="notice-demo collapsed"><div class="demo-brand"><span class="sample-logo">Logo</span></div><span class="sample-art">插图</span><div class="demo-copy"><strong><span class="number">999+</span> <span>Alerts Already?!</span></strong></div><span class="cta">Clean</span></div><h4>推送 · 展开</h4><div class="notice-demo expanded"><div class="demo-brand"><span class="sample-logo">Logo</span><b>App name</b></div><span class="sample-art">插图</span><div class="demo-copy"><strong><span class="number">999+</span> <span>Alerts Already?!</span></strong><p>See which apps are sending you the most alerts.</p></div><span class="cta">Clean</span></div><h4>推送 · 悬浮</h4><div class="notice-demo floating"><div class="demo-brand"><span class="sample-logo">Logo</span></div><span class="sample-art">插图</span><div class="demo-copy"><strong><span class="number">999+</span> <span>Alerts Already?!</span></strong></div><span class="cta">Clean</span></div></section><section class="sample sample-red"><h3>红色按钮示例</h3><h4>推送 · 未展开</h4><div class="notice-demo collapsed"><div class="demo-brand"><span class="sample-logo">Logo</span></div><span class="sample-art">插图</span><div class="demo-copy"><strong>Manage Recently Active Apps</strong></div><span class="cta">Clean</span></div><h4>推送 · 展开</h4><div class="notice-demo expanded"><div class="demo-brand"><span class="sample-logo">Logo</span><b>App name</b></div><span class="sample-art">插图</span><div class="demo-copy"><strong>Manage Recently Active Apps</strong><p>Quickly view and manage your recently used apps! 🛠️</p></div><span class="cta">Clean</span></div><h4>推送 · 悬浮</h4><div class="notice-demo floating"><div class="demo-brand"><span class="sample-logo">Logo</span></div><span class="sample-art">插图</span><div class="demo-copy"><strong>Manage Recently Active Apps</strong></div><span class="cta">Clean</span></div></section></div></section>
+<section class="panel" id="copy-table"><div class="table-heading"><h2>通知文案与触发规则</h2><span id="notice-count" aria-live="polite">50 条</span></div>
+<div class="delay-summary"><table><caption>同级通知优先级</caption><thead><tr><th scope="col">分级</th><th scope="col">触发行为（从高到低）</th></tr></thead><tbody><tr><th scope="row">P0</th><td>广告误点返回 ＞ 权限跳转未授权 ＞ 退出 App ＞ 通知过多 ＞ 安装应用 ＞ 更新应用</td></tr><tr><th scope="row">P1</th><td>流量 ＞ 卸载应用 ＞ 解锁 ＞ 最近任务 ＞ 新增文件</td></tr><tr><th scope="row">P2</th><td>切换网络 ＞ 截图 ＞ 开始充电 ＞ 低电量 ＞ 退出充电 ＞ 定时</td></tr></tbody></table></div>
+<div class="delay-summary" id="notification-frequency">
+<h3>通知分级</h3>
+<div style="overflow:auto"><table><thead><tr><th scope="col">等级</th><th scope="col">触发行为</th><th scope="col">基础间隔</th><th scope="col">自然面</th><th scope="col">原触发延迟</th></tr></thead><tbody>
+<tr><td>P0</td><td>安装、通知、退出 App、广告挽回（无限制）、权限跳转（无限制）</td><td>0 秒</td><td>2 小时（无需下发）</td><td>默认 0.5 秒，广告 0 秒，权限 2 秒</td></tr>
+<tr><td>P1</td><td>流量超过阈值、最近任务、卸载、解锁、新增文件</td><td>120 秒</td><td>2 小时（无需下发）</td><td>2 秒</td></tr>
+<tr><td>P2</td><td>切换网络、定时（5 秒）、低电量、退出充电、截图、开始充电</td><td>300 秒</td><td>2 小时（无需下发）</td><td>3 秒</td></tr>
+</tbody></table></div>
+<h3>发送与展示</h3>
+<ul class="logic-points">
+<li><strong>优先级 P0 &gt; P1 &gt; P2。</strong>同时最多展示一条非常驻通知。发送前检查最近 10 秒是否发出过更高等级的通知。如有，取消本次发送，等待相应场景再次触发。</li>
+<li><strong>间隔与冷却同时校验。</strong>候选通知须满足等级基础间隔，以及当前生命周期和阈值阶段的全局冷却。任一条件未满足则不发送。</li>
+<li><strong>记录型通知。</strong>累计通知数、流量使用等通知按当日序号从 1 到 n 依次展示。当天全部展示后重置累计数，从第 1 条重新轮播。</li>
+</ul>
+<h3>买量用户生命周期频控</h3>
+<div style="overflow:auto"><table><thead><tr><th scope="col">生命周期</th><th scope="col">阈值</th><th scope="col">阈值前冷却</th><th scope="col">达到阈值后冷却</th><th scope="col">适用等级</th><th scope="col">自然面</th></tr></thead><tbody>
+<tr><td>D0</td><td>20</td><td>300 秒</td><td>600 秒</td><td>P1、P2</td><td>2 小时（无需下发）</td></tr>
+<tr><td>D1</td><td>30</td><td>180 秒</td><td>600 秒</td><td>P1、P2</td><td>2 小时（无需下发）</td></tr>
+<tr><td>D2</td><td>40</td><td>100 秒</td><td>600 秒</td><td>P1、P2</td><td>2 小时（无需下发）</td></tr>
+<tr><td>D3</td><td>50</td><td>60 秒</td><td>600 秒</td><td>P1、P2</td><td>2 小时（无需下发）</td></tr>
+<tr><td>D4+</td><td>60</td><td>60 秒</td><td>300 秒</td><td>P1、P2</td><td>2 小时（无需下发）</td></tr>
+</tbody></table></div>
+<p>远端以一份 JSON 下发 P0–P2 的基础间隔，以及各生命周期阶段的次数阈值和冷却时长。阈值后冷却统一用一个字段表示，按阶段取值，保留 D4+ 的 300 秒配置。</p>
+<p>2.0.1 各场景实际展示延迟以「展示延迟调整对照」的调整后延迟为准。</p>
+</div>
+<div class="table delay-comparison"><table><caption>展示延迟调整对照</caption><thead><tr><th scope="col">通知分级</th><th scope="col">内部优先级</th><th scope="col">通知场景</th><th scope="col">当前延迟</th><th scope="col">调整后延迟</th></tr></thead>
+<tbody>
+<tr><td>P0</td><td>1</td><th scope="row">广告挽回</th><td>0s</td><td>0s</td></tr>
+<tr><td>P0</td><td>2</td><th scope="row">权限挽回</th><td>2s</td><td>2s</td></tr>
+<tr><td>P0</td><td>3</td><th scope="row">退出APP</th><td>0.5s</td><td>0.5s</td></tr>
+<tr><td>P0</td><td>4</td><th scope="row">通知过多</th><td>0.5s</td><td><strong>1s</strong></td></tr>
+<tr><td>P0</td><td>5</td><th scope="row">安装APP</th><td>0.5s</td><td><strong>1.5s</strong></td></tr>
+<tr><td>P0</td><td>6</td><th scope="row">更新APP</th><td>0.5s</td><td><strong>2s</strong></td></tr>
+</tbody>
+<tbody>
+<tr><td>P1</td><td>1</td><th scope="row">流量使用</th><td>2s</td><td>2s</td></tr>
+<tr><td>P1</td><td>2</td><th scope="row">卸载APP</th><td>2s</td><td><strong>2.5s</strong></td></tr>
+<tr><td>P1</td><td>3</td><th scope="row">解锁屏幕</th><td>2s</td><td><strong>3s</strong></td></tr>
+<tr><td>P1</td><td>4</td><th scope="row">最近任务</th><td>2s</td><td><strong>3s</strong></td></tr>
+<tr><td>P1</td><td>5</td><th scope="row">新增大文件</th><td>2s</td><td><strong>3s</strong></td></tr>
+</tbody>
+<tbody>
+<tr><td>P2</td><td>1</td><th scope="row">切换网络</th><td>3s</td><td><strong>4s</strong></td></tr>
+<tr><td>P2</td><td>2</td><th scope="row">截图</th><td>3s</td><td><strong>4.5s</strong></td></tr>
+<tr><td>P2</td><td>3</td><th scope="row">开始充电</th><td>3s</td><td><strong>5s</strong></td></tr>
+<tr><td>P2</td><td>4</td><th scope="row">低电量</th><td>3s</td><td><strong>5s</strong></td></tr>
+<tr><td>P2</td><td>5</td><th scope="row">退出充电／满电</th><td>3s</td><td><strong>5.5s</strong></td></tr>
+<tr><td>P2</td><td>6</td><th scope="row">定时通知</th><td>3s</td><td><strong>6s</strong></td></tr>
+</tbody>
+</table></div>
+<div class="notice-tools">
+<label>项目<select id="notice-project"><option>M364</option><option>M369</option></select></label>
+<label>搜索<input id="query" type="search" placeholder="标题、文案、通知名称"></label>
+<label>迭代类型<select id="iteration"></select></label><label>分级<select id="level"></select></label><label>展示延迟<select id="delay"></select></label><label>通知样式<select id="style-filter"></select></label><label>跳转流程<select id="route"></select></label>
+<div class="notice-tools-actions"><button type="button" id="reset">重置</button><button type="button" id="copy">复制表格</button><button type="button" id="download" class="download">下载 CSV</button></div>
+</div><p id="project-note" class="muted" hidden>M369 的 FCM 命名待补充。</p><p id="table-status" class="muted" role="status">复制与下载包含当前筛选结果的全部字段。</p>
+<div class="table notice-grid" tabindex="0" aria-label="通知文案表格"><table><colgroup><col class="identity"><col class="trigger"><col class="title"><col class="description"><col class="presentation"></colgroup><thead><tr><th scope="col">通知名称</th><th scope="col">触发与跳转</th><th scope="col">未展开标题</th><th scope="col">展开正文</th><th scope="col">样式与按钮</th></tr></thead><tbody id="notice-rows"></tbody></table></div></section>
+</main><script>
+const headers=["分级", "原表版本", "通知命名", "用户行为", "展示延迟", "优先级", "跳转流程", "通知逻辑", "通知标题（未展开）", "通知内容（展开）", "通知样式", "按钮文案", "备注", "迭代类型", "x 取值规则"];
+const records=[["P0", "1.0.8", "sweep_installapp_01", "安装应用通知（文案组1）", "1.5s", "1", "app管理", "当用下载新的app就发送", "x MB! Your New App 📱", "See how much space your new app is using.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", "读取本次新下载应用的大小，换算为 MB。"], ["P0", "1.0.8", "sweep_installapp_02", "安装应用通知（文案组2）", "1.5s", "2", "app管理", "当用下载新的app就发送", "x MB of Storage for Your New App", "Review how much storage your newly installed app takes up.", "样式2（数字重点突出型）", "Clean", "", "替换文案插图", "读取本次新下载应用的大小，换算为 MB。"], ["P0", "1.0.8", "sweep_installapp_03", "安装应用通知（文案组3）", "1.5s", "3", "app管理", "当用下载新的app就发送", "x MB Used by Your New App!", "Check how much storage your newly installed app takes up.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", "读取本次新下载应用的大小，换算为 MB。"], ["P0", "1.0.8", "sweep_installapp_04", "安装应用通知（文案组4）", "1.5s", "4", "app管理", "当用下载新的app就发送", "x Apps Installed! Still Need Them All?", "Review apps you rarely use and reclaim storage.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", "统计用户设备上当前已安装的全部 App 数量，x 为实际总数。"], ["P0", "1.0.8", "sweep_installapp_05", "安装应用通知（文案组5）", "1.5s", "5", "app管理", "当用下载新的app就发送", "x GB in Apps! Need More Space?", "Remove apps you no longer need to free up space.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", "汇总设备上全部已安装 App 的存储占用，换算为 GB。"], ["P0", "1.0.8", "sweep_manynotices_06", "通知条数过多清理通知", "1s", "1", "通知清理", "当天用户有累计超过10条就弹", "%1$d Notifications! From Who?", "Find out which apps are sending you notifications.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", ""], ["P0", "1.0.8", "sweep_manynotices_07", "通知条数过多清理通知", "1s", "2", "通知清理", "距离上次超过5就弹", "%1$d Notifications Already?!", "See which apps are sending you the most alerts.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", ""], ["P0", "1.0.8", "sweep_manynotices_08", "通知条数过多清理通知", "1s", "3", "通知清理", "距离上次超过5就弹", "%1$d Alerts and Counting!", "More alerts keep coming. Check where they're from.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", ""], ["P0", "1.0.8", "sweep_manynotices_09", "通知条数过多清理通知", "1s", "4", "通知清理", "距离上次超过5就弹", "%1$d Alerts Piling Up! ⚠️", "Don't let unwanted alerts clutter your notification panel.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", ""], ["P0", "1.0.8", "sweep_manynotices_10", "通知条数过多清理通知", "1s", "5", "通知清理", "距离上次超过5就弹", "%1$d Alerts! Too Many? ⚠️", "Too many interruptions? Take control of your alerts.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", ""], ["P0", "1.0.8", "sweep_manynotices_11", "通知条数过多清理通知", "1s", "6", "通知清理", "距离上次超过5就弹", "%1$d Alerts! Time to Clear!", "Clear unwanted alerts and keep your panel tidy.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", ""], ["P0", "1.0.8", "sweep_exitapp_12", "退出APP", "0.5s", "1", "根据用户退出app时最后使用的一个功能作为跳转逻辑，\n退出时没有使用任何功能跳转缓存清理", "/", "Cache Scan Complete! ✅", "Your scan results are ready. Tap to review and clean.", "样式1（基础）", "Clean", "", "替换文案插图", ""], ["P0", "1.0.8", "sweep_exitapp_13", "退出APP", "0.5s", "2", "根据用户退出app时最后使用的一个功能作为跳转逻辑，\n退出时没有使用任何功能跳转缓存清理", "/", "x MB of Storage Used! Wait! ⏳", "Clear cached files to reclaim your storage space.", "样式1（基础）", "Clean", "", "替换文案插图", "获取设备当前已用存储空间，换算为 MB。"], ["P0", "1.0.8", "sweep_exitapp_14", "退出APP", "0.5s", "3", "根据用户退出app时最后使用的一个功能作为跳转逻辑，\n退出时没有使用任何功能跳转缓存清理", "/", "Hold On! More Space to Free Up!", "Review unnecessary files and free up more space.", "样式1（基础）", "Clean", "", "替换文案插图", ""], ["P0", "1.0.8", "sweep_exitapp_15", "退出APP", "0.5s", "4", "根据用户退出app时最后使用的一个功能作为跳转逻辑，\n退出时没有使用任何功能跳转缓存清理", "/", "What's Filling Up Your Phone? 🔍", "See which apps and files are taking up your space.", "样式1（基础）", "Clean", "gif", "替换文案插图", ""], ["P0", "1.0.8", "sweep_exitapp_16", "退出APP", "0.5s", "5", "根据用户退出app时最后使用的一个功能作为跳转逻辑，\n退出时没有使用任何功能跳转缓存清理", "/", "Need More Free Space? 🧹", "Review and remove files you no longer need.", "样式1（基础）", "Clean", "gif", "替换文案插图", ""], ["P0", "1.0.8", "sweep_adback_17", "广告误点返回通知", "0s", "1", "返回来源页", "/", "Oops! You accidentally clicked on the ad!", "Your cleanup progress is paused. Tap to continue.", "样式1（基础）", "Back", "", "替换文案插图", ""], ["P0", "1.0.8", "sweep_authback_18", "权限跳转后 用户未授权（未自动返回）", "2s", "1", "返回来源页", "/", "Wait! One Step Left to Clean! ⏳", "Allow access to continue your cleanup.", "样式1（基础）", "Back", "", "替换文案插图", ""], ["P1", "1.0.8", "sweep_mobiledata50_19", "流量超 50 MB 提醒通知", "2s", "1", "流量使用", "判断用户当天手机移动流量状态且超过50M时提醒", "x MB Used! By Which Apps? 👀", "Find out which apps are using your mobile data.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", ""], ["P1", "1.0.8", "sweep_mobiledata100_20", "流量超 100 MB 提醒通知", "2s", "2", "流量使用", "判断用户当天手机移动流量状态且超过100M时提醒", "x MB Used Already?!", "See which apps have used the most data today.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", ""], ["P1", "1.0.8", "sweep_mobiledata200_21", "流量超 200 MB 提醒通知", "2s", "3", "流量使用", "判断用户当天手机移动流量状态且超过200M时提醒", "x MB Used and Counting!", "Keep track of your data usage as it adds up.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", ""], ["P1", "1.0.8", "sweep_mobiledata500_22", "流量超 500 MB 提醒通知", "2s", "4", "流量使用", "判断用户当天手机移动流量状态且超过500M时提醒", "x MB Used! Watch Your Data! ⚠️", "Review high-usage apps and manage your data usage.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", ""], ["P1", "1.0.8", "sweep_checktask_23", "最近任务/应用管理通知", "3s", "1", "app管理", "/", "Which App Uses the Most Space?", "Find out which apps take up the most storage.", "样式1（基础）", "Check", "", "替换文案插图", ""], ["P1", "1.0.8", "sweep_checktask_24", "最近任务/应用管理通知", "3s", "2", "app管理", "/", "Still Need All These Apps? 👀", "Review your apps and remove ones you no longer need.", "样式1（基础）", "Check", "", "替换文案插图", ""], ["P1", "1.0.8", "sweep_checktask_25", "最近任务/应用管理通知", "3s", "3", "app管理", "/", "Forgotten Apps on Your Phone?", "Discover rarely used apps taking up your space.", "样式1（基础）", "Check", "", "替换文案插图", ""], ["P1", "1.0.8", "sweep_checktask_26", "最近任务/应用管理通知", "3s", "4", "app管理", "/", "Too Many Apps? Free Up Space!", "Manage unused apps to reclaim storage space.", "样式1（基础）", "Check", "", "替换文案插图", ""], ["P1", "1.0.8", "sweep_uninstallapp_27", "卸载应用通知（文案组1）", "2.5s", "1", "app管理", "当用卸载app就发送", "App Gone. Any Files Left? 🔍", "Scan for files left behind after uninstalling.", "样式1（基础）", "Check", "", "替换文案插图", ""], ["P1", "1.0.8", "sweep_uninstallapp_28", "卸载应用通知（文案组2）", "2.5s", "2", "app管理", "当用卸载app就发送", "Wait! Any Leftover Files?", "Check for leftover files and free up more space.", "样式1（基础）", "Clean", "", "替换文案插图", ""], ["P1", "1.0.8", "sweep_unlockphone_29", "解锁屏幕-缓存清理通知", "3s", "1", "缓存清理通知", "解锁后延迟2s展示", "x MB of Storage Used! Clear Cache? 🧹", "Clear cached files and reclaim storage space.", "样式2（数字重点突出型）", "Clean", "", "替换文案插图", "读取设备当前已用存储空间，换算为 MB。"], ["P1", "1.0.8", "sweep_unlockphone_30", "解锁屏幕-APP管理", "3s", "2", "app管理", "解锁后延迟2s展示", "x Apps Installed! Still Need Them All?", "See which apps you rarely use and free up space.", "样式2（数字重点突出型）", "Clean", "", "替换文案插图", "统计设备上当前已安装的全部 App 数量。"], ["P1", "1.0.8", "sweep_unlockphone_31", "解锁屏幕-大文件清理", "3s", "3", "大文件清理", "解锁后延迟2s展示", "x MB Used by Your Files! 👀", "Review your files and see what is taking up storage.", "样式2（数字重点突出型）", "Clean", "", "替换文案插图", "汇总所有文件类型的文件大小，换算为 MB。"], ["P1", "1.0.8", "sweep_unlockphone_32", "解锁屏幕-RAM 占用通知", "3s", "4", "RAM使用情况", "解锁后延迟2s展示", "x% RAM Used! Check Now", "Check your current memory usage and device status.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", "读取当前已用运行内存，以已用 RAM ÷ 总 RAM × 100% 计算占用百分比。"], ["P1", "1.0.8", "sweep_unlockphone_33", "解锁屏幕-通知清理", "3s", "5", "通知清理", "解锁后延迟2s展示", "x Alerts! Time to Clear? 🔔", "Clear unwanted alerts and keep your panel tidy.", "样式2（数字重点突出型）", "Clean", "", "替换文案插图", "每次生成通知时，在 200–500 之间随机取一个非整十整数（个位为 1–9）。"], ["P1", "1.0.8", "sweep_newfiles_34", "新增大文件通知", "3s", "1", "大文件清理", "用户新增任何文件（PDF，WORD，EXCEL，PPT，MP3等）", "x MB Used by Your Files!", "Check how much storage your files are using.", "样式2（数字重点突出型）", "Clean", " ", "替换文案插图", "汇总设备上所有文件类型的文件大小，换算为 MB。"], ["P1", "1.0.8", "sweep_newfiles_35", "新增大文件通知", "3s", "2", "大文件清理", "用户新增任何文件（PDF，WORD，EXCEL，PPT，MP3等）", "x MB in Files! See What Takes Up Space", "See which large files are taking up your storage.", "样式2（数字重点突出型）", "Clean", "", "替换文案插图", "汇总设备上所有文件类型的文件大小，换算为 MB。"], ["P1", "1.0.8", "sweep_newfiles_36", "新增大文件通知", "3s", "3", "大文件清理", "用户新增任何文件（PDF，WORD，EXCEL，PPT，MP3等）", "x MB in Files! Need Them All?", "Review large files and free up space you need.", "样式2（数字重点突出型）", "Clean", "", "替换文案插图", "汇总设备上所有文件类型的文件大小，换算为 MB。"], ["P2", "1.0.8", "sweep_mobilenetwork_37", "切换至移动数据网络通知", "4s", "1", "网络追踪", "用户从其它网络状态：从无网络到连接至移动数据网络时、wifi网络断开并切换至移动数据网络时弹出", "⚠️ Mobile Data On! We'll Track It.", "We'll track your data usage while you're connected.", "样式1（基础）", "Check", "", "替换文案插图", ""], ["P2", "1.0.8", "sweep_wifinetwork_38", "切换至 Wi-Fi 网络通知", "4s", "1", "网络追踪", "用户从其它网络状态：从无网络到连接wifi网络时、移动数据网络断开并切换至wifi网络时、移动网络数据连接中打开wif并成功连接至wifi网络时弹出", "How Fast Is Your Wi-Fi? ⚡", "Check your connection speed with a quick network test.", "样式1（基础）", "Check", "", "替换文案插图", ""], ["P2", "1.0.8", "sweep_screenshot_39", "截图清理通知", "4.5s", "1", "截图清理", "检测到截图，且已取得文件访问权限", "x Screenshots! Keep Them All?", "Review old screenshots and free up storage space.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", "统计设备上当前所有截图的数量。"], ["P2", "2.0.1", "sweep_screenshot_02", "截图整理提醒（无文件访问权限）", "4.5s", "2", "截图清理", "检测到截图，且未取得文件访问权限时，直接发送整理提醒。点击进入截图清理，先展示文件访问授权引导，授权后进入列表。", "Time to Organize Your Screenshots?", "Review your screenshots and clear the ones you no longer need.", "样式1（基础）", "Check", "", "新增", ""], ["P2", "1.0.8", "sweep_lowbattery20_40", "低电量优化通知", "5s", "1", "RAM使用情况", "电量低20％", "x% Battery Left! ⚠️", "Review your current memory usage and device status.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", "读取设备当前剩余电量百分比。"], ["P2", "1.0.8", "sweep_charging_41", "开始充电通知", "5s", "1", "app管理", "/", "Still Keeping These Unused Apps? 👀", "Review rarely used apps and reclaim storage space.", "样式1（基础）", "Check", "", "替换文案插图", ""], ["P2", "1.0.8", "sweep_uncharging_42", "退出充电/满电清理通知", "5.5s", "1", "缓存清理", "/", "Ready to Free Up More Space? 🧹", "Clear unnecessary cache and make room for more.", "样式1（基础）", "Check", "", "替换文案插图", ""], ["P2", "1.0.8", "sweep_onehourtimer_43", "定时通知-快速清理", "6s", "1", "缓存清理", "定时", "x MB of Storage Used! Clear Cache?", "Clear accumulated cache and reclaim storage space.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", "读取设备当前已用存储空间，换算为 MB。"], ["P2", "1.0.8", "sweep_onehourtimer_44", "定时通知-大文件", "6s", "2", "大文件清理", "定时", "x MB in Files! Need Them All?", "See which large files are taking up your space.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", "汇总设备上所有文件类型的文件大小，换算为 MB。"], ["P2", "1.0.8", "sweep_onehourtimer_45", "定时通知-未使用应用", "6s", "3", "app管理", "定时", "x Apps Installed! Still Need Them All?", "Review forgotten apps and free up more space.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", "统计设备上当前已安装的全部 App 数量。"], ["P2", "1.0.8", "sweep_onehourtimer_46", "定时通知-存储占用", "6s", "4", "大文件清理", "定时", "%1$d%% Full! Need More Space?", "Review unnecessary files to make room for more.", "样式2（数字重点突出型）", "Check", "", "替换文案插图", ""], ["P0", "2.0.1", "sweep_updateapp_01", "更新应用通知（文案组1）", "2s", "1", "app管理", "应用更新后触发，3 组文案按 1 → 2 → 3 顺序循环。", "x MB! Your Updated App", "See how much space your app uses after the update.", "样式2（数字重点突出型）", "Clean", "", "新增", "读取本次更新的 App 在更新后的存储占用，换算为 MB。"], ["P0", "2.0.1", "sweep_updateapp_02", "更新应用通知（文案组2）", "2s", "2", "app管理", "应用更新后触发，3 组文案按 1 → 2 → 3 顺序循环。", "x GB Used by Your Apps!", "Find out which apps are taking up the most space.", "样式2（数字重点突出型）", "Clean", "", "新增", "汇总设备上所有已安装 App 的存储占用。换算为 GB。"], ["P0", "2.0.1", "sweep_updateapp_03", "更新应用通知（文案组3）", "2s", "3", "app管理", "应用更新后触发，3 组文案按 1 → 2 → 3 顺序循环。", "x MB Used by Your Apps! Clean Now?", "Review unused apps and reclaim your storage space.", "样式2（数字重点突出型）", "Clean", "", "新增", "汇总设备上所有已安装 App 的存储占用。换算为 MB。"]];
+const m369Names={
+ "sweep_installapp_01": "notify_appInstall_appManage_01",
+ "sweep_installapp_02": "notify_appInstall_appManage_02",
+ "sweep_installapp_03": "notify_appInstall_appManage_03",
+ "sweep_installapp_04": "notify_appInstall_appManage_04",
+ "sweep_installapp_05": "notify_appInstall_appManage_05",
+ "sweep_manynotices_06": "notify_notifyClean_01",
+ "sweep_manynotices_07": "notify_notifyClean_02",
+ "sweep_manynotices_08": "notify_notifyClean_03",
+ "sweep_manynotices_09": "notify_notifyClean_04",
+ "sweep_manynotices_10": "notify_notifyClean_05",
+ "sweep_manynotices_11": "notify_notifyClean_06",
+ "sweep_exitapp_12": "notify_exit_01",
+ "sweep_exitapp_13": "notify_exit_02",
+ "sweep_exitapp_14": "notify_exit_03",
+ "sweep_exitapp_15": "notify_exit_04",
+ "sweep_exitapp_16": "notify_exit_05",
+ "sweep_adback_17": "notify_AD_click_01",
+ "sweep_authback_18": "notify_auth_click_01",
+ "sweep_mobiledata50_19": "notify_trafficUsage_01",
+ "sweep_mobiledata100_20": "notify_trafficUsage_02",
+ "sweep_mobiledata200_21": "notify_trafficUsage_03",
+ "sweep_mobiledata500_22": "notify_trafficUsage_04",
+ "sweep_checktask_23": "notify_recentTask_appManage_01",
+ "sweep_checktask_24": "notify_recentTask_appManage_02",
+ "sweep_checktask_25": "notify_recentTask_appManage_03",
+ "sweep_checktask_26": "notify_recentTask_appManage_04",
+ "sweep_uninstallapp_27": "notify_appUnload_appManage_01",
+ "sweep_uninstallapp_28": "notify_appUnload_appManage_02",
+ "sweep_unlockphone_29": "notify_unlockScreen_removeCache",
+ "sweep_unlockphone_30": "notify_unlockScreen_appManage",
+ "sweep_unlockphone_31": "notify_unlockScreen_bigFile",
+ "sweep_unlockphone_32": "notify_unlockScreen_ram",
+ "sweep_unlockphone_33": "notify_unlockScreen_notification",
+ "sweep_newfiles_34": "notify_bigfileClean_01",
+ "sweep_newfiles_35": "notify_bigfileClean_02",
+ "sweep_newfiles_36": "notify_bigfileClean_03",
+ "sweep_mobilenetwork_37": "notify_switch_network_mobile",
+ "sweep_wifinetwork_38": "notify_switch_network_wifi",
+ "sweep_screenshot_39": "notify_screenshot_screenshotClean",
+ "sweep_screenshot_02": "notify_screenshot_screenshotClean_02",
+ "sweep_lowbattery20_40": "notify_lowpower20_ram",
+ "sweep_charging_41": "notify_charge_ram",
+ "sweep_uncharging_42": "notify_exitcharg_ram",
+ "sweep_onehourtimer_43": "notify_time_1",
+ "sweep_onehourtimer_44": "notify_time_2",
+ "sweep_onehourtimer_45": "notify_time_3",
+ "sweep_onehourtimer_46": "notify_time_4",
+ "sweep_updateapp_01": "notify_update_01",
+ "sweep_updateapp_02": "notify_update_02",
+ "sweep_updateapp_03": "notify_update_03"
+};
+const priorityBehaviors={
+ installapp:'安装',manynotices:'通知过多',exitapp:'退出',adback:'广告返回',authback:'授权返回',
+ mobiledata:'流量',checktask:'最近任务',uninstallapp:'卸载',unlockphone:'解锁',newfiles:'新增文件',
+ mobilenetwork:'切换移动数据',wifinetwork:'切换 Wi-Fi',screenshot:'截图',lowbattery:'低电量',
+ charging:'开始充电',uncharging:'退出充电',onehourtimer:'定时',updateapp:'更新'
+};
+function priorityName(row){
+ const behavior=row[2].match(/^sweep_([a-z]+)\d*_\d+$/)?.[1];
+ return (priorityBehaviors[behavior]||row[3])+row[5];
+}
+const byId=id=>document.getElementById(id);
+const project=byId('notice-project');
+if(new URLSearchParams(location.search).get('project')==='M369')project.value='M369';
+const notificationName=row=>project.value==='M369'?(m369Names[row[2]]||'待补充'):row[2];
+const search=byId('query'), body=byId('notice-rows'), status=byId('table-status');
+const filters=[['iteration',13],['level',0],['delay',4],['style-filter',10],['route',6]].map(([id,column])=>{
+ const select=byId(id);
+ select.add(new Option('全部',''));
+ const values=[...new Set(records.map(row=>row[column]))];
+ if(id==='delay')values.sort((a,b)=>parseFloat(a)-parseFloat(b));
+ for(const value of values)select.add(new Option(value.split('\n')[0],value));
+ return {select,column};
+});
+let visible=[];
+const safe=value=>value.replace(/[&<>"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]));
+function highlightNumbers(value){
+ const token=/(%(?:\d+\$)?[di](?:%%?)?|\bx\b(?:%)?|\b\d+(?:[.,]\d+)*(?:\+|%)?)/gi;
+ return value.split(token).map((part,index)=>index%2?'<span class="copy-number">'+safe(part)+'</span>':safe(part)).join('');
+}
+function render(){
+ const term=search.value.trim().toLowerCase();
+ byId('project-note').hidden=project.value!=='M369';
+ visible=records.filter(row=>[notificationName(row),...row.filter((_,index)=>index!==2),priorityName(row)].some(value=>value.toLowerCase().includes(term))&&filters.every(({select,column})=>!select.value||row[column]===select.value));
+ byId('notice-count').textContent=visible.length+' / '+records.length+' 条';
+ byId('copy').disabled=byId('download').disabled=!visible.length;
+ body.innerHTML=visible.map(raw=>{
+  const row=raw.map(safe);
+  const field=(label,value)=>value&&value!=='/'?'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>':'';
+  return `<tr>
+  <td><span class="notice-level">${row[0]}</span><span class="notice-version">${row[13]==='新增'?'v':'原表 v'}${row[1]}</span><div class="notice-identity"><strong class="notice-name">${safe(notificationName(raw))}</strong><span class="notice-priority" aria-label="行为优先级 ${safe(priorityName(raw))}">${safe(priorityName(raw))}</span></div><small>${row[3]}</small><small>${row[13]}</small></td>
+  <td><dl>${field('条件',row[7])}${field('跳转',row[6])}</dl></td>
+  <td class="notice-title">${highlightNumbers(raw[8])}${row[14]?'<small class="number-rule"><b>x 取值</b> · '+row[14]+'</small>':''}</td><td>${highlightNumbers(raw[9])}</td>
+  <td><span class="notice-style">${row[10].startsWith('样式2')?'数字突出':'基础'}</span><small>按钮 · ${row[11]}</small>${row[12].trim()?'<small>备注 · '+row[12]+'</small>':''}</td>
+  </tr>`;
+ }).join('')||'<tr><td colspan="5">没有匹配的通知。</td></tr>';
+ status.textContent='复制与下载包含当前筛选结果的全部字段。';
+}
+search.addEventListener('input',render);
+project.addEventListener('change',render);
+for(const {select} of filters)select.addEventListener('change',render);
+byId('reset').addEventListener('click',()=>{search.value='';for(const {select} of filters)select.value='';render()});
+const serialize=separator=>[['项目',...headers,'行为优先级名称'],...visible.map(row=>[project.value,...row.slice(0,2),notificationName(row),...row.slice(3),priorityName(row)])].map(row=>row.map(value=>{
+ const cell=/^\s*[=+@-]/.test(value)?"'"+value:value;
+ return /[\t\r\n"]/.test(cell)||(separator===','&&cell.includes(','))?'"'+cell.replaceAll('"','""')+'"':cell;
+}).join(separator)).join('\r\n');
+byId('copy').addEventListener('click',async()=>{
+ const data=serialize('\t');
+ try{await navigator.clipboard.writeText(data);status.textContent='已复制 '+visible.length+' 条，可粘贴到表格。'}
+ catch{
+  const field=document.createElement('textarea');field.value=data;field.setAttribute('aria-label','待复制的表格内容');
+  status.replaceChildren('表格已选中，请按 ⌘C 或 Ctrl+C 复制。',field);field.focus();field.select();
+ }
+});
+byId('download').addEventListener('click',()=>{
+ const url=URL.createObjectURL(new Blob(['\uFEFF',serialize(',')],{type:'text/csv;charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;link.download=project.value+'-通知文案-2.0.1.csv';document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+render();
+</script></body></html>

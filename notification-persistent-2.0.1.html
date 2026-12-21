@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persistent Notifications · 2.0.1</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f7;color:#182c45;font:15px/1.6 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:24px}
+a{color:#2055ad}h1{font-size:clamp(26px,5vw,40px);margin:12px 0 0}h2{margin:0 0 12px;font-size:21px}
+section{margin:16px 0;padding:20px;border:1px solid #d6e3f5;border-radius:15px;background:white}
+.previews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+figure{margin:0}
+figcaption{display:flex;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:14px}
+figure img{display:block;width:100%;height:auto}
+.theme-heading{margin:18px 0 10px;font-size:16px}
+@media(max-width:440px){main,section{padding:12px}}
+.guide-art{position:relative}
+.button-glint{position:absolute;left:74.5833%;top:31.8182%;width:17.9167%;height:36.3636%;border-radius:999px;overflow:hidden;pointer-events:none}
+.button-glint::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 34%,#fff7 50%,transparent 66%);animation:button-glint 2.6s ease-in-out infinite;transform:translateX(-110%)}
+@keyframes button-glint{0%,42%{transform:translateX(-110%)}72%,100%{transform:translateX(110%)}}
+@media(prefers-reduced-motion:reduce){.button-glint{display:none}}
+</style>
+<main>
+<a href="./index.html#directory">← Back to Requirements</a>
+<h1>Persistent Notifications · 2.0.1</h1>
+<section aria-labelledby="rules">
+<h2 id="rules">Display Rules</h2>
+<ul>
+<li><strong>First notification of the day.</strong> If the user has not opened the cleanup page today, show storage usage in a circular meter and the headline “{usage}% Full! Need More Space?” Make the percentage large and red. Use smaller black text for the rest of the headline in light mode and light text in dark mode. Show “Free up {amount}” using the space identified by the cleanup feature. Highlight the amount and unit in red. When the estimate is unavailable, show “Check available cleanup space.” Tap the red Clean button with a shine effect to open the cleanup page.</li>
+<li><strong>After opening the cleanup page.</strong> Switch to the Clean, Cache, Apps, and Photos shortcuts and show live network speed. Opening the cleanup page from the notification or from within the app triggers the switch.</li>
+<li><strong>First notification the next day.</strong> Show the cleanup prompt again.</li>
+</ul>
+</section>
+<section aria-labelledby="prototype">
+<h2 id="prototype">Notification Previews</h2>
+<p>Storage usage, reclaimable space, and network speed are examples.</p>
+<h3 class="theme-heading">First Notification of the Day</h3>
+<div class="previews">
+<figure><figcaption><strong>Light Mode</strong><code>#EAF5FF</code></figcaption><div class="guide-art"><img src="persistent-day-guide.png?v=english-capacity" width="480" height="110" alt="Light Mode, 92% storage used, 1.2 GB reclaimable, and a red Clean button with a shine effect"><span class="button-glint" aria-hidden="true"></span></div></figure>
+<figure><figcaption><strong>Dark Mode</strong><code>#252638</code></figcaption><div class="guide-art"><img src="persistent-dark-guide.png?v=english-capacity" width="480" height="110" alt="Dark Mode, 92% storage used, 1.2 GB reclaimable, and a red Clean button with a shine effect"><span class="button-glint" aria-hidden="true"></span></div></figure>
+</div>
+<h3 class="theme-heading">After Opening the Cleanup Page</h3>
+<div class="previews">
+<figure><figcaption><strong>Light Mode</strong><code>#EAF5FF</code></figcaption><img src="persistent-day-shortcuts.png?v=english" width="480" height="110" alt="Light Mode, Clean, Cache, Apps, and Photos shortcuts with live network speed"></figure>
+<figure><figcaption><strong>Dark Mode</strong><code>#252638</code></figcaption><img src="persistent-dark-shortcuts.png?v=english" width="480" height="110" alt="Dark Mode, Clean, Cache, Apps, and Photos shortcuts with live network speed"></figure>
+</div>
+</section>
+</main>
+</html>

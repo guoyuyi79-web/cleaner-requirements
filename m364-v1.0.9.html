@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M364 迭代 · v1.1.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f7;color:#182c45;font:15px/1.65 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:24px}a{color:#2055ad}h1{font-size:clamp(26px,5vw,40px);margin:12px 0 0}h2{margin:0 0 12px;font-size:22px}h3{font-size:17px;margin:18px 0 8px}section{margin:16px 0;padding:20px;border:1px solid #d6e3f5;border-radius:15px;background:white}nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0}.quick{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,250px);gap:20px}figure{margin:0}img{width:100%;height:auto;border-radius:12px}figcaption,.muted{color:#4b6380;font-size:13px}.table{overflow:auto}table{border-collapse:collapse;width:100%;min-width:430px}th,td{padding:8px 10px;text-align:left;border:1px solid #d6e3f5;vertical-align:top}th{background:#e7effb}code{overflow-wrap:anywhere}@media(max-width:620px){main{padding:12px}.quick{grid-template-columns:1fr}figure{max-width:250px}}
+.disabled-placement td{text-decoration:line-through;color:#536984}
+.tile-preview{position:relative}.tile-preview img{display:block}.tile-preview span{position:absolute;left:50%;top:79.4%;transform:translateX(-50%);width:29%;height:5.8%;display:grid;place-items:center;background:#ebeced;color:#202124;font-size:clamp(8px,1.1vw,12px);font-weight:650;border-radius:4px}
+</style>
+</head>
+<body><main>
+<a href="./index.html#m364">← 返回 M364 迭代记录</a>
+<h1>M364 迭代 · v1.1.0</h1>
+<p class="muted">Android</p>
+<nav aria-label="章节"><a href="#shortcuts">新增快捷入口</a><a href="#onboarding">线上优化</a><a href="#notification">优化通知</a><a href="#ads">优化广告</a></nav>
+<section aria-labelledby="shortcuts"><h2 id="shortcuts">新增快捷入口</h2>
+<div class="quick"><div><p>设计需处理快捷菜单及四个入口图标。</p>
+<div class="table"><table><thead><tr><th scope="col">菜单文案</th><th scope="col">点击后进入</th></tr></thead><tbody>
+<tr><th scope="row">Cache Clean</th><td>缓存清理流程</td></tr>
+<tr><th scope="row">Notification Clean</th><td>通知清理流程</td></tr>
+<tr><th scope="row">Large File Cleaner</th><td>大文件清理流程</td></tr>
+<tr><th scope="row">Uninstall</th><td>App 管理流程</td></tr>
+</tbody></table></div></div>
+<figure><img src="m364-shortcuts.png" alt="快捷菜单依次显示缓存清理、通知清理、大文件清理和卸载"><figcaption>快捷菜单设计参考</figcaption></figure>
+</div></section>
+<section aria-labelledby="onboarding"><h2 id="onboarding">线上优化</h2>
+<ol>
+<li><strong>首次引导语言。</strong>移除首次引导流程中的语言选择页。启动时自动选择 App 支持的系统语言。系统语言与 App 支持的语言均不匹配时，默认使用英语。</li>
+<li><strong>首次扫描加载。</strong>首次引导中的扫描加载页总时长调整为 <strong>3 秒</strong>，从进入扫描加载页到加载完成计算。</li>
+</ol>
+</section>
+<section aria-labelledby="notification"><h2 id="notification">优化通知</h2>
+<p>查看 M364 的通知文案、样式和展示规则。<a href="notification-2.0.1.html?project=M364">2.0.1 通知优化</a></p>
+</section>
+<section aria-labelledby="ads"><h2 id="ads">优化广告</h2>
+<p>A 面为自然面，B 面为买量。</p>
+<div class="table" tabindex="0" aria-label="广告位展示规则"><table>
+<thead><tr><th scope="col">广告位命名</th><th scope="col">类型</th><th scope="col">展示时机</th><th scope="col">A/B 面</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>SweepCleanStart</code></th><td>插页／开屏</td><td>启动页面后展示，冷启动与热启动一致。</td><td>A、B 面</td></tr>
+<tr><th scope="rowgroup" rowspan="2"><code>SweepCleanScan</code></th><td rowspan="2">插页</td><td>扫描动画结束后、进入列表详情页前。</td><td>仅 B 面</td></tr>
+<tr><td>清理动画结束后、进入功能结果页前。</td><td>A、B 面</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2"><code>SweepCleanFinish</code></th><td rowspan="2">插页</td><td>在扫描加载页点击 Start to Use 后。</td><td>仅 B 面</td></tr>
+<tr><td>在功能引导页点击「立即清理」后。</td><td>仅 B 面</td></tr>
+</tbody>
+</table></div>
+</section>
+</main></body></html>

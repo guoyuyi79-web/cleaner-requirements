@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M369 迭代 · v1.1.3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f7;color:#182c45;font:15px/1.65 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:24px}a{color:#2055ad}h1{font-size:clamp(26px,5vw,40px);margin:12px 0 0}h2{margin:0 0 12px;font-size:22px}h3{font-size:17px;margin:18px 0 8px}section{margin:16px 0;padding:20px;border:1px solid #d6e3f5;border-radius:15px;background:white}nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0}.quick{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,250px);gap:20px}figure{margin:0}img{width:100%;height:auto;border-radius:12px}figcaption,.muted{color:#4b6380;font-size:13px}.table{overflow:auto}table{border-collapse:collapse;width:100%;min-width:430px}th,td{padding:8px 10px;text-align:left;border:1px solid #d6e3f5;vertical-align:top}th{background:#e7effb}code{overflow-wrap:anywhere}@media(max-width:620px){main{padding:12px}.quick{grid-template-columns:1fr}figure{max-width:250px}}
+.disabled-placement td{text-decoration:line-through;color:#536984}
+.tile-preview{position:relative}.tile-preview img{display:block}.tile-preview span{position:absolute;left:50%;top:79.4%;transform:translateX(-50%);width:29%;height:5.8%;display:grid;place-items:center;background:#ebeced;color:#202124;font-size:clamp(8px,1.1vw,12px);font-weight:650;border-radius:4px}
+.cycle-static{max-width:290px}.cycle-static img{display:block;height:auto}.cycle-copy table{min-width:650px}.cycle-copy tbody th{background:#f1f6fc;font-weight:600}.cycle-copy td:last-child{white-space:nowrap}
+</style>
+</head>
+<body><main>
+<a href="./index.html#m369">← 返回 M369 需求列表</a>
+<h1>M369 迭代 · v1.1.3</h1>
+<p class="muted">Android · 2026.12.08</p>
+<nav aria-label="章节"><a href="#quick">通知栏快捷</a><a href="#fa">中台 FA</a><a href="#tp">TradePlus 广告聚合</a><a href="#copy">通知文案</a><a href="#feature-cycle">首页循环引导（设计需处理）</a><a href="#online-optimization">线上优化</a></nav>
+<section id="quick"><h2>新增通知栏快捷</h2>
+<div class="quick"><div><ul>
+<li>在启动页展示系统「Add this button?」弹窗，快捷名称为 Fast Clean。</li>
+<li>通知授权成功或系统通知授权弹窗无法展示后，第二次到达启动页时展示添加提示。</li>
+<li>添加成功前，每天最多展示一次。用户点击 Add 后添加到系统快捷设置，点击 Cancel 后关闭弹窗。<strong>系统确认添加成功后，后续启动不再展示添加提示。</strong></li>
+<li>点击已添加的快捷按钮，进入缓存清理流程。</li>
+</ul></div><figure><div class="tile-preview" role="img" aria-label="启动页上的 Fast Clean 系统快捷按钮添加弹窗"><img src="m369-quick-settings.jpg" alt=""><span aria-hidden="true">Fast Clean</span></div><figcaption>启动页 · 系统快捷设置添加弹窗</figcaption></figure></div></section>
+<section id="fa"><h2>切换中台 FA</h2><p>v1.1.3 切换至 FA 中台。</p></section>
+<section id="tp"><h2>切换广告聚合 TradePlus（TP）</h2>
+<p>v1.1.3 停用下表带删除线的三个广告位，并隐藏对应的占位图。</p>
+<div class="table" tabindex="0"><table><thead><tr><th>广告位</th><th>类型</th><th>展示时机</th></tr></thead><tbody>
+<tr><td><code>FastCleanStart</code></td><td>开屏</td><td>Loading 页结束后、进入首页前。冷启动与热启动一致。</td></tr>
+<tr><td><code>FastCleanConnect</code></td><td>插页</td><td>A 面：清理扫描动画结束后，进入列表详情页前。<br>B 面：点击功能引导页的清理按钮后，进入清理扫描动画前。</td></tr>
+<tr><td><code>FastCleanOther</code></td><td>插页</td><td>A 面：清理动画结束后，进入功能引导页前。<br>B 面：扫描加载页结束后，进入首页前。<br>B 面：点击首次引导后。</td></tr>
+<tr class="disabled-placement"><td><code>FastCleanBan</code></td><td>原生 / Banner</td><td>首页底部。</td></tr>
+<tr class="disabled-placement"><td><code>FastCleanHome</code></td><td>原生</td><td>功能引导页。</td></tr>
+<tr class="disabled-placement"><td><code>FastCleanscreenNav</code></td><td>全屏原生</td><td>B 面在扫描加载页到首页之间，以及点击首次引导后展示。</td></tr>
+</tbody></table></div>
+<h3>B 面额外广告（沿用 1.0.1 规则）</h3>
+<p>统一复用 <code>FastCleanOther</code>。</p>
+<div class="table" tabindex="0"><table><thead><tr><th>生命周期</th><th>返回首页时触发的来源</th></tr></thead><tbody>
+<tr><td>Day 0</td><td>功能引导页</td></tr><tr><td>Day 1、Day 2</td><td>功能引导页、列表页</td></tr><tr><td>Day 3</td><td>功能引导页、列表页、扫描动画</td></tr><tr><td>Day 3+</td><td>以上来源及其他页面</td></tr>
+</tbody></table></div>
+<h3>广告下发配置</h3>
+<div class="table" tabindex="0"><table><thead><tr><th>配置阶段</th><th>参数名</th></tr></thead><tbody>
+<tr><td>Day 0</td><td><code>day0AD</code></td></tr><tr><td>Day 1</td><td><code>day1AD</code></td></tr><tr><td>Day 2</td><td><code>day2AD</code></td></tr><tr><td>Day 2+</td><td><code>localAD</code></td></tr>
+</tbody></table></div>
+<p><strong>价值优先。</strong>同类型广告可在广告位间共用，优先展示价值更高的广告。同价值时优先展示当前广告位的广告。</p>
+</section>
+<section id="online-optimization"><h2>线上优化</h2>
+<ol>
+<li><strong>首次扫描加载。</strong>首次引导中的扫描加载页总时长调整为 <strong>3 秒</strong>，从进入扫描加载页到加载完成计算。</li>
+<li><strong>未展开通知样式。</strong>修复线上未展开通知缺少插图的问题。按通知样式图示，在 App Logo 和标题之间展示对应通知的插图。<a href="notification-2.0.1.html?project=M369#preview">查看通知样式图示</a></li>
+</ol>
+</section>
+<section id="copy"><h2>优化通知文案</h2><p>文案与样式按 <a href="notification-2.0.1.html?project=M369#copy-table">2.0.1 通知优化</a>执行。</p></section>
+<section id="feature-cycle"><h2>首页功能循环引导</h2>
+<h3>触发逻辑</h3>
+<ol>
+<li>新用户首次完成新手引导进入首页时跳过主动引导。完成功能返回首页时，按返回触发规则展示。</li>
+<li>每次打开 App 并由启动页进入首页后，自动展示一个功能引导。完成功能返回首页后，自动推荐其他功能。</li>
+<li>每次会话最多展示两次。启动后主动展示和完成功能返回各最多一次，分别计数。同一次会话内两次推荐的功能必须不同。</li>
+<li>主动引导的关闭按钮立即出现。完成功能返回时，关闭按钮在引导展示 2 秒后出现。</li>
+<li>普通页面切换和后台恢复进入首页时，沿用当前会话的展示记录。</li>
+</ol>
+<h3>功能推荐逻辑</h3>
+<p>点击首页或引导中的功能入口时，即记录该功能当天已使用。候选池排除当天已使用及当次会话已展示过的功能，再按下列顺序选择。设备本地时间每日 00:00 重置当天的使用记录。</p>
+<ol><li>Cache Cleaner</li><li>Notification Cleaner</li><li>Large File Cleaner</li><li>Similar Photo Cleaner</li><li>Screenshot Cleaner</li><li>App Manager</li><li>Network Traffic</li><li>Device Info</li></ol>
+<h3>引导交互</h3>
+<p>首页每次只展示一个引导。实际展示时才记录触发次数和本次会话已展示功能。关闭引导后留在首页，等待下一次符合条件的触发。</p>
+<h3>引导静态示意</h3>
+<figure class="cycle-static"><img src="m369-home-guide.png" width="290" height="580" alt="Cache Cleaner 引导示意，含插图占位、标题、正文和 Clean Storage 按钮"><figcaption>Cache Cleaner · 首页主动展示示例</figcaption></figure>
+<h3>功能引导文案汇总</h3>
+<div class="table cycle-copy" tabindex="0" aria-label="功能引导文案汇总"><table lang="en">
+<thead lang="zh-CN"><tr><th scope="col">功能</th><th scope="col">标题</th><th scope="col">正文</th><th scope="col">按钮</th></tr></thead>
+<tbody>
+<tr><th scope="row">Cache Cleaner</th><td>Clear Cache. Make Room.</td><td>Quickly discover unnecessary files and reclaim valuable storage space with ease.</td><td>Clean Storage</td></tr>
+<tr><th scope="row">Notification Cleaner</th><td>Tame Your Notification Clutter</td><td>Remove notification clutter and keep your notification panel tidy and distraction-free.</td><td>Clear Now</td></tr>
+<tr><th scope="row">Large File Cleaner</th><td>Find What’s Taking Up Space</td><td>Discover space-consuming files and easily remove what you no longer need.</td><td>Find Large Files</td></tr>
+<tr><th scope="row">Similar Photo Cleaner</th><td>Keep the Best Shot</td><td>Spot similar photos in seconds and clear out unwanted copies to save space.</td><td>Scan Photos</td></tr>
+<tr><th scope="row">Screenshot Cleaner</th><td>Too Many Screenshots?</td><td>Review your screenshots and remove the ones you no longer need.</td><td>View Screenshots</td></tr>
+<tr><th scope="row">App Manager</th><td>Which Apps Do You Still Use?</td><td>Explore installed apps and manage them easily for a more organized device.</td><td>View Apps</td></tr>
+<tr><th scope="row">Network Traffic</th><td>Where’s Your Data Going?</td><td>Monitor network activity and see how your mobile data is being used.</td><td>Monitor Data</td></tr>
+<tr><th scope="row">Device Info</th><td>See Your Device at a Glance</td><td>Get a clear overview of your device’s storage, system information, and hardware details.</td><td>Explore Device</td></tr>
+</tbody></table></div>
+</section>
+</main></body></html>
