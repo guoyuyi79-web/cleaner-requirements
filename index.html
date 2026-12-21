@@ -766,6 +766,7 @@ button.logic-image-point,.notice-doc-phone button.logic-image-point{display:inli
   <a class="requirements-project" href="#directory" aria-current="page"><span class="requirements-platform">Android</span><strong>清理工具</strong></a>
   <a class="requirements-project" href="#m369"><span class="requirements-platform">Android</span><strong>M369</strong></a>
   <a class="requirements-project" href="#m364"><span class="requirements-platform">Android</span><strong>M364</strong></a>
+  <a class="requirements-project" href="#recovery"><span class="requirements-platform">Android</span><strong>文件恢复</strong></a>
   <footer class="requirements-project-meta">
    <div>产品：郭裕仪</div>
    <div>更新时间：<time datetime="2026-12-03">2026.12.03</time></div>
@@ -805,6 +806,14 @@ button.logic-image-point,.notice-doc-phone button.logic-image-point{display:inli
     <div><h3>2.0.1 常驻优化</h3><p>当日首次引导、快捷组件与双主题图示</p></div>
     <a class="requirements-open" href="notification-persistent-2.0.1.html">查看文档</a>
    </div>
+  </section>
+ </div>
+<div class="requirements-project-content" id="recoveryProjectContent" hidden>
+  <p class="requirements-path">需求模板目录 / 文件恢复</p>
+  <header class="requirements-project-header"><h1>文件恢复</h1><p>Android · V1.0.0 / V1.0.1 / V1.0.2</p></header>
+  <section class="requirements-template" aria-labelledby="recoveryTemplateName">
+   <div class="requirements-list-heading"><h2 id="recoveryTemplateName">版本需求</h2><span>1 份文档</span></div>
+   <div class="requirements-doc-row"><span class="requirements-doc-icon" aria-hidden="true">▤</span><div><h3>文件恢复需求文档</h3><p>扫描与恢复、文件管理及 UI 交付</p></div><a class="requirements-open" href="file-recovery.html">查看文档</a></div>
   </section>
  </div>
 <div class="requirements-project-content" id="m369ProjectContent" hidden>
@@ -2909,16 +2918,17 @@ function showRequirementsLevel(){
  requirements.dataset.mode=mode;
  $('requirementsTitle').textContent={product:'清理工具需求文档',commercial:'商业化',ui:'UI 清单'}[mode];
  $('requirementsSubtitle').textContent={product:'首页、首次启动、10 项功能及清理结果',commercial:'广告逻辑、通知样式和通知逻辑',ui:'界面、弹窗与动效设计交付'}[mode];
- const recovery=false;
+ const recovery=chapter==='recovery';
  const m369=chapter==='m369';
  const m364=chapter==='m364';
  const mg18=chapter==='mg18';
- const directoryView=!location.hash||location.hash==='#directory'||location.hash==='#recovery'||m369||m364||mg18;
- $('cleanerProjectContent').hidden=m369||m364;
+ const directoryView=!location.hash||location.hash==='#directory'||recovery||m369||m364||mg18;
+ $('cleanerProjectContent').hidden=recovery||m369||m364;
  $('m364ProjectContent').hidden=!m364;
  $('m369ProjectContent').hidden=!m369;
+ $('recoveryProjectContent').hidden=!recovery;
  for(const link of document.querySelectorAll('.requirements-project')){
-  if(link.hash===(m369?'#m369':m364?'#m364':'#directory'))link.setAttribute('aria-current','page');
+  if(link.hash===(recovery?'#recovery':m369?'#m369':m364?'#m364':'#directory'))link.setAttribute('aria-current','page');
   else link.removeAttribute('aria-current');
  }
  const directory=$('requirementsDirectory');
