@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Persistent Notifications · 2.0.1</title>
+<title>2.0.1 常驻优化</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#edf2f7;color:#182c45;font:15px/1.6 system-ui,sans-serif}
@@ -22,28 +22,28 @@ figure img{display:block;width:100%;height:auto}
 @media(prefers-reduced-motion:reduce){.button-glint{display:none}}
 </style>
 <main>
-<a href="./index.html#directory">← Back to Requirements</a>
-<h1>Persistent Notifications · 2.0.1</h1>
+<a href="./index.html#directory">← 返回需求目录</a>
+<h1>2.0.1 常驻优化</h1>
 <section aria-labelledby="rules">
-<h2 id="rules">Display Rules</h2>
+<h2 id="rules">展示与切换规则</h2>
 <ul>
-<li><strong>First notification of the day.</strong> If the user has not opened the cleanup page today, show storage usage in a circular meter and the headline “{usage}% Full! Need More Space?” Make the percentage large and red. Use smaller black text for the rest of the headline in light mode and light text in dark mode. Show “Free up {amount}” using the space identified by the cleanup feature. Highlight the amount and unit in red. When the estimate is unavailable, show “Check available cleanup space.” Tap the red Clean button with a shine effect to open the cleanup page.</li>
-<li><strong>After opening the cleanup page.</strong> Switch to the Clean, Cache, Apps, and Photos shortcuts and show live network speed. Opening the cleanup page from the notification or from within the app triggers the switch.</li>
-<li><strong>First notification the next day.</strong> Show the cleanup prompt again.</li>
+<li><strong>当日首次展示。</strong> 若用户当天尚未进入清理页，以圆形进度环和标题「{usage}% Full! Need More Space?」显示存储占用。标题中的百分比放大标红，其余文字缩小，日间用黑色，暗黑模式用浅色。下方显示「Free up {amount}」，容量采用清理功能识别出的可清理空间，数值和单位标红。暂未取得容量时显示「Check available cleanup space.」。点击带闪光动效的红色 Clean 按钮进入清理页。</li>
+<li><strong>当日进入清理页后。</strong> 切换为 Clean、Cache、Apps、Photos 四个快捷入口及实时网速。通过常驻通知或 App 内入口进入清理页均可触发切换。</li>
+<li><strong>次日首次展示。</strong> 恢复清理引导。</li>
 </ul>
 </section>
 <section aria-labelledby="prototype">
-<h2 id="prototype">Notification Previews</h2>
-<p>Storage usage, reclaimable space, and network speed are examples.</p>
-<h3 class="theme-heading">First Notification of the Day</h3>
+<h2 id="prototype">常驻通知图示</h2>
+<p>存储占用率、可释放容量与网速均为示例数据。</p>
+<h3 class="theme-heading">当日首次展示</h3>
 <div class="previews">
-<figure><figcaption><strong>Light Mode</strong><code>#EAF5FF</code></figcaption><div class="guide-art"><img src="persistent-day-guide.png?v=english-capacity" width="480" height="110" alt="Light Mode, 92% storage used, 1.2 GB reclaimable, and a red Clean button with a shine effect"><span class="button-glint" aria-hidden="true"></span></div></figure>
-<figure><figcaption><strong>Dark Mode</strong><code>#252638</code></figcaption><div class="guide-art"><img src="persistent-dark-guide.png?v=english-capacity" width="480" height="110" alt="Dark Mode, 92% storage used, 1.2 GB reclaimable, and a red Clean button with a shine effect"><span class="button-glint" aria-hidden="true"></span></div></figure>
+<figure><figcaption><strong>日间模式</strong><code>#EAF5FF</code></figcaption><div class="guide-art"><img src="persistent-day-guide.png?v=english-capacity" width="480" height="110" alt="日间模式，存储已用 92%，可释放 1.2 GB，带红色闪光 Clean 按钮"><span class="button-glint" aria-hidden="true"></span></div></figure>
+<figure><figcaption><strong>暗黑模式</strong><code>#252638</code></figcaption><div class="guide-art"><img src="persistent-dark-guide.png?v=english-capacity" width="480" height="110" alt="暗黑模式，存储已用 92%，可释放 1.2 GB，带红色闪光 Clean 按钮"><span class="button-glint" aria-hidden="true"></span></div></figure>
 </div>
-<h3 class="theme-heading">After Opening the Cleanup Page</h3>
+<h3 class="theme-heading">进入清理页后</h3>
 <div class="previews">
-<figure><figcaption><strong>Light Mode</strong><code>#EAF5FF</code></figcaption><img src="persistent-day-shortcuts.png?v=english" width="480" height="110" alt="Light Mode, Clean, Cache, Apps, and Photos shortcuts with live network speed"></figure>
-<figure><figcaption><strong>Dark Mode</strong><code>#252638</code></figcaption><img src="persistent-dark-shortcuts.png?v=english" width="480" height="110" alt="Dark Mode, Clean, Cache, Apps, and Photos shortcuts with live network speed"></figure>
+<figure><figcaption><strong>日间模式</strong><code>#EAF5FF</code></figcaption><img src="persistent-day-shortcuts.png?v=english" width="480" height="110" alt="日间模式，显示 Clean、Cache、Apps、Photos 快捷入口及实时网速"></figure>
+<figure><figcaption><strong>暗黑模式</strong><code>#252638</code></figcaption><img src="persistent-dark-shortcuts.png?v=english" width="480" height="110" alt="暗黑模式，显示 Clean、Cache、Apps、Photos 快捷入口及实时网速"></figure>
 </div>
 </section>
 </main>
