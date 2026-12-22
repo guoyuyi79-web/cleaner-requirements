@@ -15,23 +15,33 @@
 .preview-app{grid-column:1/-1;display:flex;align-items:center;gap:7px;font-size:12px}
 .preview-button{padding:4px 9px;border-radius:6px;background:var(--button);color:#fff;font-size:12px;font-weight:700;text-align:center;white-space:nowrap}
 .preview-card.expanded .preview-button,.preview-card.floating .preview-button{grid-column:1/-1}
+.notice-sample h4{margin:0}.notice-sample h5{margin:10px 0 4px;font-size:13px}.notice-sample.numeric .preview-copy em{font-size:21px;font-weight:800}
 </style><main>
 <a href="index.html#recovery">← 返回文件恢复</a>
 <h1>文件恢复 · 2.0.1 通知逻辑</h1>
 <p class="muted">Android · Recover18</p>
-<section id="notification-styles"><h2>红蓝通知样式</h2>
-<ul><li><strong>红色按钮（#C52233）。</strong>按用户和通知类型分别判断。每种数值类型通知当天首次展示时使用红色按钮。</li>
-<li><strong>蓝色按钮（#0D6BF8）。</strong>用于非数值类型通知，以及同一数值类型当天首次展示之后的通知。</li>
-<li>同一条通知的未展开、展开和悬浮状态使用同一按钮颜色。标题或正文中的数字、百分比和数值占位符统一标红（#E63A46）。</li></ul>
-<p class="muted">下方用同一条通知演示两种按钮颜色。数字和展开正文为预览示例。</p>
-<div class="notice-previews"><article class="notice-sample red"><h3>红色按钮</h3>
-<h4>未展开</h4><div class="preview-card"><span class="preview-logo">Logo</span><span class="preview-art">插图</span><div class="preview-copy"><strong><em>12</em> Notifications! Too Many?</strong></div><span class="preview-button">Check</span></div>
-<h4>展开</h4><div class="preview-card expanded"><div class="preview-app"><span class="preview-logo">Logo</span><b>App name</b></div><span class="preview-art">插图</span><div class="preview-copy"><strong><em>12</em> Notifications! Too Many?</strong><small>Review your notifications in one place.</small></div><span class="preview-button">Check</span></div>
-<h4>悬浮</h4><div class="preview-card floating"><span class="preview-art">插图</span><div class="preview-copy"><strong><em>12</em> Notifications! Too Many?</strong></div><span class="preview-button">Check</span></div>
-</article><article class="notice-sample"><h3>蓝色按钮</h3>
-<h4>未展开</h4><div class="preview-card"><span class="preview-logo">Logo</span><span class="preview-art">插图</span><div class="preview-copy"><strong><em>12</em> Notifications! Too Many?</strong></div><span class="preview-button">Check</span></div>
-<h4>展开</h4><div class="preview-card expanded"><div class="preview-app"><span class="preview-logo">Logo</span><b>App name</b></div><span class="preview-art">插图</span><div class="preview-copy"><strong><em>12</em> Notifications! Too Many?</strong><small>Review your notifications in one place.</small></div><span class="preview-button">Check</span></div>
-<h4>悬浮</h4><div class="preview-card floating"><span class="preview-art">插图</span><div class="preview-copy"><strong><em>12</em> Notifications! Too Many?</strong></div><span class="preview-button">Check</span></div>
+<section id="notification-styles"><h2>通知类型与按钮样式</h2>
+<p><strong>普通型。</strong>标题按常规字号展示，适用于「Missed Any Important Alerts?」等无需突出数字的通知。默认使用蓝色按钮。</p>
+<p><strong>数字型。</strong>标题突出关键数量或百分比，重点数字用 21sp、加粗标红（#E63A46）。同一用户的每种数值型通知当天首次展示使用红色按钮，后续使用蓝色按钮。</p>
+<p>同一条通知的未展开、展开和悬浮状态共用按钮颜色。红色按钮为 #C52233，蓝色按钮为 #0D6BF8。</p>
+<p class="muted">普通型红色用于样式对照。预览中的数字与展开正文为示例。</p>
+<h3>普通型（基础）</h3><div class="notice-previews"><article class="notice-sample"><h4>蓝色按钮</h4>
+<h5>未展开</h5><div class="preview-card"><span class="preview-logo">Logo</span><span class="preview-art">插图</span><div class="preview-copy"><strong>Missed Any Important Alerts?</strong></div><span class="preview-button">Check</span></div>
+<h5>展开</h5><div class="preview-card expanded"><div class="preview-app"><span class="preview-logo">Logo</span><b>App name</b></div><span class="preview-art">插图</span><div class="preview-copy"><strong>Missed Any Important Alerts?</strong><small>Review your notifications in one place.</small></div><span class="preview-button">Check</span></div>
+<h5>悬浮</h5><div class="preview-card floating"><span class="preview-art">插图</span><div class="preview-copy"><strong>Missed Any Important Alerts?</strong></div><span class="preview-button">Check</span></div>
+</article><article class="notice-sample red"><h4>红色按钮</h4>
+<h5>未展开</h5><div class="preview-card"><span class="preview-logo">Logo</span><span class="preview-art">插图</span><div class="preview-copy"><strong>Missed Any Important Alerts?</strong></div><span class="preview-button">Check</span></div>
+<h5>展开</h5><div class="preview-card expanded"><div class="preview-app"><span class="preview-logo">Logo</span><b>App name</b></div><span class="preview-art">插图</span><div class="preview-copy"><strong>Missed Any Important Alerts?</strong><small>Review your notifications in one place.</small></div><span class="preview-button">Check</span></div>
+<h5>悬浮</h5><div class="preview-card floating"><span class="preview-art">插图</span><div class="preview-copy"><strong>Missed Any Important Alerts?</strong></div><span class="preview-button">Check</span></div>
+</article></div>
+<h3>数字型（数字重点突出）</h3><div class="notice-previews"><article class="notice-sample red numeric"><h4>红色按钮</h4>
+<h5>未展开</h5><div class="preview-card"><span class="preview-logo">Logo</span><span class="preview-art">插图</span><div class="preview-copy"><strong><em>12</em> Notifications! Too Many?</strong></div><span class="preview-button">Check</span></div>
+<h5>展开</h5><div class="preview-card expanded"><div class="preview-app"><span class="preview-logo">Logo</span><b>App name</b></div><span class="preview-art">插图</span><div class="preview-copy"><strong><em>12</em> Notifications! Too Many?</strong><small>Review your notifications in one place.</small></div><span class="preview-button">Check</span></div>
+<h5>悬浮</h5><div class="preview-card floating"><span class="preview-art">插图</span><div class="preview-copy"><strong><em>12</em> Notifications! Too Many?</strong></div><span class="preview-button">Check</span></div>
+</article><article class="notice-sample numeric"><h4>蓝色按钮</h4>
+<h5>未展开</h5><div class="preview-card"><span class="preview-logo">Logo</span><span class="preview-art">插图</span><div class="preview-copy"><strong><em>12</em> Notifications! Too Many?</strong></div><span class="preview-button">Check</span></div>
+<h5>展开</h5><div class="preview-card expanded"><div class="preview-app"><span class="preview-logo">Logo</span><b>App name</b></div><span class="preview-art">插图</span><div class="preview-copy"><strong><em>12</em> Notifications! Too Many?</strong><small>Review your notifications in one place.</small></div><span class="preview-button">Check</span></div>
+<h5>悬浮</h5><div class="preview-card floating"><span class="preview-art">插图</span><div class="preview-copy"><strong><em>12</em> Notifications! Too Many?</strong></div><span class="preview-button">Check</span></div>
 </article></div>
 </section>
 <section><h2>通知分级与发送规则</h2>
