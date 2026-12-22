@@ -3,10 +3,37 @@
 <title>文件恢复 · 2.0.1 通知逻辑</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edf2f7;color:#182c45;font:15px/1.65 system-ui,sans-serif}main{max-width:1400px;margin:auto;padding:24px}a{color:#2055ad}h1{margin:10px 0}h2{margin:0 0 10px;font-size:21px}section{margin:16px 0;padding:20px;border:1px solid #d6e3f5;border-radius:15px;background:#fff}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #d6e3f5;padding:8px 10px;text-align:left;vertical-align:top}th{background:#e6effb}tbody tr:nth-child(even){background:#f6f9fd}.records{min-width:1250px}.records td:nth-child(3){overflow-wrap:anywhere;min-width:135px}.filters{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0}.filters :is(input,select){padding:6px 8px;border:1px solid #abc0dd;border-radius:6px;background:#fff;font:inherit;color:inherit}.muted{color:#496680}@media(max-width:600px){main,section{padding:12px}}
+
+.notice-previews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.notice-sample{--button:#0d6bf8;background:#eef3fa;border-radius:12px;padding:14px}
+.notice-sample.red{--button:#c52233}
+.notice-sample h3{margin:0}.notice-sample h4{margin:10px 0 4px}
+.preview-card{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid #aebfd8;border-radius:9px;background:#fff}
+.preview-card.expanded,.preview-card.floating{display:grid;grid-template-columns:auto 1fr}
+.preview-logo,.preview-art{display:grid;place-items:center;background:#e6edf7;color:#405572;border-radius:6px;font-size:11px;min-width:32px;min-height:28px;padding:2px 5px}
+.preview-art{min-width:44px;min-height:38px}.preview-copy{flex:1;line-height:1.35}.preview-copy small{display:block;margin-top:4px}.preview-copy em{font-style:normal;color:#E63A46}
+.preview-app{grid-column:1/-1;display:flex;align-items:center;gap:7px;font-size:12px}
+.preview-button{padding:4px 9px;border-radius:6px;background:var(--button);color:#fff;font-size:12px;font-weight:700;text-align:center;white-space:nowrap}
+.preview-card.expanded .preview-button,.preview-card.floating .preview-button{grid-column:1/-1}
 </style><main>
 <a href="index.html#recovery">← 返回文件恢复</a>
 <h1>文件恢复 · 2.0.1 通知逻辑</h1>
 <p class="muted">Android · Recover18</p>
+<section id="notification-styles"><h2>红蓝通知样式</h2>
+<ul><li><strong>红色按钮（#C52233）。</strong>按用户和通知类型分别判断。每种数值类型通知当天首次展示时使用红色按钮。</li>
+<li><strong>蓝色按钮（#0D6BF8）。</strong>用于非数值类型通知，以及同一数值类型当天首次展示之后的通知。</li>
+<li>同一条通知的未展开、展开和悬浮状态使用同一按钮颜色。标题或正文中的数字、百分比和数值占位符统一标红（#E63A46）。</li></ul>
+<p class="muted">下方用同一条通知演示两种按钮颜色。数字和展开正文为预览示例。</p>
+<div class="notice-previews"><article class="notice-sample red"><h3>红色按钮</h3>
+<h4>未展开</h4><div class="preview-card"><span class="preview-logo">Logo</span><span class="preview-art">插图</span><div class="preview-copy"><strong><em>12</em> Notifications! Too Many?</strong></div><span class="preview-button">Check</span></div>
+<h4>展开</h4><div class="preview-card expanded"><div class="preview-app"><span class="preview-logo">Logo</span><b>App name</b></div><span class="preview-art">插图</span><div class="preview-copy"><strong><em>12</em> Notifications! Too Many?</strong><small>Review your notifications in one place.</small></div><span class="preview-button">Check</span></div>
+<h4>悬浮</h4><div class="preview-card floating"><span class="preview-art">插图</span><div class="preview-copy"><strong><em>12</em> Notifications! Too Many?</strong></div><span class="preview-button">Check</span></div>
+</article><article class="notice-sample"><h3>蓝色按钮</h3>
+<h4>未展开</h4><div class="preview-card"><span class="preview-logo">Logo</span><span class="preview-art">插图</span><div class="preview-copy"><strong><em>12</em> Notifications! Too Many?</strong></div><span class="preview-button">Check</span></div>
+<h4>展开</h4><div class="preview-card expanded"><div class="preview-app"><span class="preview-logo">Logo</span><b>App name</b></div><span class="preview-art">插图</span><div class="preview-copy"><strong><em>12</em> Notifications! Too Many?</strong><small>Review your notifications in one place.</small></div><span class="preview-button">Check</span></div>
+<h4>悬浮</h4><div class="preview-card floating"><span class="preview-art">插图</span><div class="preview-copy"><strong><em>12</em> Notifications! Too Many?</strong></div><span class="preview-button">Check</span></div>
+</article></div>
+</section>
 <section><h2>通知分级与发送规则</h2>
 <div class="table"><table><thead><tr><th>分级</th><th>触发场景</th><th>基础间隔</th></tr></thead><tbody>
 <tr><th scope="row">P0 · 高优先级</th><td>广告挽回、退出 App、累计通知</td><td>0 秒</td></tr>
